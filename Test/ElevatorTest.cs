@@ -132,26 +132,6 @@ namespace Test
             Assert.Equal(ElevatorState.Stopped, _elevator.State);
         }
         #endregion
-
-        private void ForceCompleteOperations()
-        {
-            // Simular que todas las operaciones pendientes se completan
-            while (_elevator.State != ElevatorState.Stopped ||
-                  _elevator.DoorStatus != ElevatorDoorStatus.Closed)
-            {
-                var timerEvent = _elevator.GetType()
-                    .GetField("_operationTimer",
-                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                    .GetValue(_elevator) as System.Timers.Timer;
-
-                var elapsedEvent = _elevator.GetType()
-                    .GetField("Elapsed",
-                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                    .GetValue(timerEvent) as System.Timers.ElapsedEventHandler;
-
-                elapsedEvent?.Invoke(timerEvent, null);
-            }
-        }
         
     }
 
